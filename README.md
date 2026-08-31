@@ -1,5 +1,5 @@
 <div align="center">
-<img src="resources/assets/icon.png" width="120" alt="mashiro" />
+<img src="assets/icon.png" width="120" alt="aniyme" />
 
 # aniyume 
 
