@@ -1,0 +1,87 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	mavenCentral()
+	maven { url = 'https://maven.fabricmc.net/' }
+}
+
+configurations {
+	bundled
+	implementation.extendsFrom bundled
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// JNA В JAR НЕ КЛАДЁМ: своя копия перекрывает игровую и ломает oshi
+	// (NoSuchMethodError oshi.jna.platform.windows.Kernel32.IsProcessorFeaturePresent).
+	bundled("uk.co.caprica:vlcj:${project.vlcj_version}") {
+		exclude group: 'net.java.dev.jna'
+	}
+	compileOnly "net.java.dev.jna:jna:${project.jna_version}"
+	compileOnly "net.java.dev.jna:jna-platform:${project.jna_version}"
+	runtimeOnly "net.java.dev.jna:jna:${project.jna_version}"
+	runtimeOnly "net.java.dev.jna:jna-platform:${project.jna_version}"
+}
+
+configurations.bundled.resolvedConfiguration.resolvedArtifacts.each { artifact ->
+	def id = artifact.moduleVersion.id
+	logger.lifecycle("yozora: кладу в jar ${id.group}:${id.name}:${id.version}")
+	project.dependencies.add("include", "${id.group}:${id.name}:${id.version}")
+}
+
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.encoding = "UTF-8"
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_${project.base.archivesName.get()}" }
+	}
+}
+
+loom {
+	runs {
+		client {
+			vmArgs '-Xmx4G'
+		}
+	}
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			artifactId = project.archives_base_name
+			from components.java
+		}
+	}
+	repositories {
+	}
+}

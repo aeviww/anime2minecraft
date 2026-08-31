@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "aniyume",
+	"version": "${version}",
+	"name": "Aniyume",
+	"description": "aniyume - аниме внутри майнкрафт: поиск и каталог тайтлов, списки эпизодов и озвучек, видео-оверлей поверх игры.",
+	"authors": [
+		"elytrya"
+	],
+	"contact": {},
+	"license": "GPL-3.0-only",
+	"icon": "assets/aniyume/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.mashiro.yozora.YozoraClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.0",
+		"fabric-api": "*",
+		"minecraft": "~26.2",
+		"java": ">=25"
+	}
+}

@@ -1,0 +1,25 @@
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# Fabric / Loom
+run/
+remappedSrc/
+.fabric/
+
+# Прочее
+*.log
+*.class
+.DS_Store
