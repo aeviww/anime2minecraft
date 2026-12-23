@@ -11,7 +11,7 @@
 ![java](https://img.shields.io/badge/java-25+-f89820?style=flat-square)
 ![side](https://img.shields.io/badge/side-client%20only-9bc4ff?style=flat-square)
 ![player](https://img.shields.io/badge/player-libvlc%20%2F%20vlcj%204.8.3-ffb86e?style=flat-square)
-![license](https://img.shields.io/badge/license-GPL--3.0-b9b9c6?style=flat-square)
+![license](https://img.shields.io/badge/license-aGPL--3.0-b9b9c6?style=flat-square)
 
 </div>
 
@@ -40,4 +40,4 @@
 
 ## лицензия
 
-gpl-3.0, см. `LICENSE`
+agpl-3.0, см. `LICENSE`
